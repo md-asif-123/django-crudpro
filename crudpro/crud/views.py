@@ -93,26 +93,32 @@ def employee_home(request):
     return render(request,'employee-home.html')
 
 def employee_login_submit(request):
+    from django.shortcuts import render, redirect
+from django.contrib import messages
+from .models import CrudUser
+
+def employee_login_submit(request):
+
     if request.method == 'POST':
-        email = request.POST.get('email')
-        password = request.POST.get('password')
-        # employee = CrudUser.objects.get(email=email, password=password)
-        # print("Employee found:", employee)  # Debugging statement
-        
-        employee = CrudUser.objects.get(email=email, password=password)
-        # print("Employee found:", employee.email)  # Debugging statement
-        # sys.exit()  # Exit the program after printing the employee object
-        if employee:
-            request.session['employee_id'] = employee.id
-            request.session['employee_email'] = employee.email
-            request.session['employee_password'] = employee.password
-            if(request.session.has_key('employee_email')):
-                
-                return redirect('employee_home')
-            return render(request, 'employee-login.html')
-        
-        error_message = "Invalid email or password."
-        return render(request, 'employee-login.html', {'error_message': error_message})
+
+        email = request.POST.get('email', '').strip()
+        password = request.POST.get('password', '')
+
+        try:
+            employee = CrudUser.objects.get(email=email)
+
+            if employee.password == password:
+
+                request.session['employee_id'] = employee.id
+                request.session['employee_email'] = employee.email
+
+                return redirect('employee_dashboard')
+
+            else:
+                messages.error(request, 'Invalid password')
+
+        except CrudUser.DoesNotExist:
+            messages.error(request, 'Email address not registered')
 
     return render(request, 'employee-login.html')
 
