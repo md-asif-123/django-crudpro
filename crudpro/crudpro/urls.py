@@ -30,4 +30,7 @@ urlpatterns = [
     path('', views.super_user_login, name="super_user_login"),
     path('accounts/', include('django.contrib.auth.urls')),
     path('crud/', include('crud.urls')),
-] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+] 
+# + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
