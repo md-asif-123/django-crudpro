@@ -3,6 +3,7 @@ from .models import CrudUser
 from django.contrib.auth.decorators import login_required
 import sys
 from django.core.paginator import Paginator
+from django.contrib import messages
 
 def employee_login(request):
     
@@ -26,7 +27,7 @@ def employee_create(request):
         name = request.POST.get('name').strip()
         email = request.POST.get('email').strip()
         address = request.POST.get('address').strip()
-        user_photo = request.FILES.get('user_photo')
+        # user_photo = request.FILES.get('user_photo')
         password = request.POST.get('password').strip()
 
         if not name:
@@ -35,22 +36,22 @@ def employee_create(request):
             return render(request, 'employee-registration.html', {'error_email': True,'name': name, 'email': email, 'address': address})
         if not address:
             return render(request, 'employee-registration.html', {'error_address': True,'name': name, 'email': email, 'address': address})
-        if not user_photo:
-            return render(request, 'employee-registration.html', {'error_photo': "Please upload a photo.",'name': name, 'email': email, 'address': address})
-        else:
-            allowed_extensions = ['jpg', 'jpeg', 'png']
+        # if not user_photo:
+        #     return render(request, 'employee-registration.html', {'error_photo': "Please upload a photo.",'name': name, 'email': email, 'address': address})
+        # else:
+        #     allowed_extensions = ['jpg', 'jpeg', 'png']
 
-            extension = user_photo.name.rsplit('.', 1)[-1].lower()
+        #     extension = user_photo.name.rsplit('.', 1)[-1].lower()
 
-        if extension not in allowed_extensions:
-            return render(request, 'employee-registration.html', {'error_photo': "Only JPG, JPEG and PNG images are allowed.",'name': name, 'email': email, 'address': address})
+        # if extension not in allowed_extensions:
+        #     return render(request, 'employee-registration.html', {'error_photo': "Only JPG, JPEG and PNG images are allowed.",'name': name, 'email': email, 'address': address})
             
-        elif user_photo.size > 2 * 1024 * 1024:
-            return render(request, 'employee-registration.html', {'error_photo': "Image size must be less than 2 MB.",'name': name, 'email': email, 'address': address})
+        # elif user_photo.size > 2 * 1024 * 1024:
+        #     return render(request, 'employee-registration.html', {'error_photo': "Image size must be less than 2 MB.",'name': name, 'email': email, 'address': address})
 
         if not password:
             return render(request, 'employee-registration.html', {'error_password': True,'name': name, 'email': email, 'address': address})
-        e_user = CrudUser(name=name, email=email, address=address, user_photo=user_photo, password=password)
+        e_user = CrudUser(name=name, email=email, address=address, password=password)
         e_user.save()
     return redirect('employee_list')
 
@@ -64,8 +65,8 @@ def employee_edit_save(request, id):
         employee.name = request.POST.get('name')
         employee.email = request.POST.get('email')
         employee.address = request.POST.get('address')
-        if 'user_photo' in request.FILES:
-            employee.user_photo = request.FILES.get('user_photo')
+        # if 'user_photo' in request.FILES:
+            # employee.user_photo = request.FILES.get('user_photo')
         # employee.password = request.POST.get('password')
         employee.save()
     return redirect('employee_list')
@@ -93,11 +94,6 @@ def employee_home(request):
     return render(request,'employee-home.html')
 
 def employee_login_submit(request):
-    from django.shortcuts import render, redirect
-from django.contrib import messages
-from .models import CrudUser
-
-def employee_login_submit(request):
 
     if request.method == 'POST':
 
@@ -112,7 +108,7 @@ def employee_login_submit(request):
                 request.session['employee_id'] = employee.id
                 request.session['employee_email'] = employee.email
 
-                return redirect('employee_dashboard')
+                return redirect('employee_home')
 
             else:
                 messages.error(request, 'Invalid password')

@@ -11,7 +11,7 @@
         <th scope="col">Name</th>
         <th scope="col">Email</th>
         <th scope="col">Address</th>
-        <th scope="col">Photo</th>
+        <!-- <th scope="col">Photo</th> -->
         <th scope="col">Action</th>
         </tr>
     </thead>
@@ -22,11 +22,11 @@
             <td>{{ employee.name }}</td>
             <td>{{ employee.email }}</td>
             <td>{{ employee.address }}</td>
-            <td>
+            <!-- <td>
                 {% if employee.user_photo %}
                     <img src="{{ employee.user_photo.url }}" alt="User Photo" width="100">
                 {% endif %}
-            </td>
+            </td> -->
             <td>
                 <a href="{% url 'employee_edit' employee.id %}" class="btn btn-primary">Edit</a>
                 <a href="{% url 'employee_delete' employee.id %}" class="btn btn-danger">Delete</a>
